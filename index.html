@@ -1,72 +1,975 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <link rel="stylesheet" href="estilo.css">
-    <title>Document</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meyer Hemilson · WR #11</title>
+<meta name="description" content="Portafolio de Meyer Hemilson Rosenthal, estudiante de Matemáticas Aplicadas y Ciencia de Datos en el ITAM. Proyectos de analítica deportiva, bases de datos y divulgación matemática.">
+<meta property="og:title" content="Meyer Hemilson · WR #11">
+<meta property="og:description" content="Explora mi experiencia y mis proyectos de datos a lo largo de un campo de futbol americano.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%88%3C/text%3E%3C/svg%3E">
+<style>
+/* ---------- Fuentes (hospedadas en el repo, sin depender de terceros) ---------- */
+@font-face{font-family:"Barlow";src:url("fonts/barlow-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("fonts/barlow-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow";src:url("fonts/barlow-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url("fonts/barlow-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/barlow-condensed-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/barlow-condensed-800-normal.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/barlow-condensed-900-normal.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/barlow-condensed-800-italic.woff2") format("woff2");font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/barlow-condensed-900-italic.woff2") format("woff2");font-weight:900;font-style:italic;font-display:swap}
+
+/* ---------- Tokens ---------- */
+:root{
+  --navy:#002244;        /* azul marino */
+  --navy-deep:#00152b;
+  --green:#69BE28;       /* verde acción */
+  --grey:#A5ACAF;        /* gris lobo */
+  --turf-a:#2f7f3c;
+  --turf-b:#2a7436;
+  --chalk:#f4f6ee;
+  --paper:#fcfcf7;
+  --ink:#06172b;
+  --skin:#f0c7a3;
+  --hair:#2b1d15;
+  --bug-h:52px;
+  --drive-h:88px;
+  --display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bug-h) + 12px)}
+body{
+  margin:0;padding:var(--bug-h) 0 var(--drive-h);
+  font:400 1.0625rem/1.55 var(--body);color:var(--ink);
+  /* la afición en las gradas */
+  background-color:var(--navy-deep);
+  background-image:
+    radial-gradient(circle,var(--green) 0 3.2px,transparent 3.8px),
+    radial-gradient(circle,#fff 0 3px,transparent 3.6px),
+    radial-gradient(circle,var(--grey) 0 3.2px,transparent 3.8px),
+    radial-gradient(circle,#1d4f8c 0 3.2px,transparent 3.8px),
+    radial-gradient(circle,var(--green) 0 2.6px,transparent 3.2px);
+  background-size:38px 46px,52px 34px,44px 58px,30px 40px,64px 50px;
+  background-position:4px 8px,20px 22px,12px 30px,26px 4px,40px 36px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Marcador fijo (como en la transmisión) ---------- */
+.bug{
+  position:fixed;inset:0 0 auto 0;height:var(--bug-h);z-index:50;
+  display:flex;align-items:stretch;gap:0;
+  background:var(--navy-deep);color:#fff;border-bottom:3px solid var(--green);
+  font-family:var(--display);
+}
+.bug-team{display:flex;align-items:center;gap:.6rem;padding:0 .9rem 0 1rem;background:var(--navy);font-weight:900;font-style:italic;font-size:1.5rem;letter-spacing:.02em;text-decoration:none}
+.bug-score{display:grid;place-items:center;min-width:2.6rem;padding:0 .5rem;background:#fff;color:var(--navy);font-weight:900;font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}
+.bug-score.pop{animation:scorepop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes scorepop{0%{transform:scale(1)}40%{transform:scale(1.5);background:var(--green)}100%{transform:scale(1)}}
+.bug-sit{display:flex;align-items:center;gap:.7rem;padding:0 1rem;min-width:0;flex:1}
+.bug-yard{flex:none;background:var(--green);color:var(--navy-deep);font-weight:800;font-size:1.05rem;padding:.12rem .55rem;border-radius:3px;white-space:nowrap}
+.bug-name{font-weight:700;font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dfe6ea}
+@media (max-width:480px){.bug-name{display:none}}
+.lang{display:flex;align-items:center;gap:0;margin:0 .7rem 0 auto;flex:none}
+.lang button{
+  font:800 1rem/1 var(--display);letter-spacing:.04em;cursor:pointer;
+  padding:.42rem .62rem;border:2px solid var(--grey);background:transparent;color:#cfd6da;
+}
+.lang button:first-child{border-radius:4px 0 0 4px;border-right:0}
+.lang button:last-child{border-radius:0 4px 4px 0}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--navy);border-color:#fff}
+
+/* ---------- Campo ---------- */
+.field{
+  position:relative;max-width:1120px;margin:0 auto;
+  border-inline:10px solid var(--chalk);
+  box-shadow:0 0 0 14px #1f6a2c, 0 0 60px rgba(0,0,0,.6);
+}
+.zone{
+  position:relative;display:flex;align-items:center;
+  min-height:max(640px,92vh);
+  padding:7.5rem 1.25rem 5rem;
+  background:linear-gradient(var(--turf-a) 0 50%,var(--turf-b) 50% 100%);
+  border-top:6px solid rgba(255,255,255,.94);
+}
+/* hashes de yarda */
+.zone::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  --hash:repeating-linear-gradient(to bottom,rgba(255,255,255,.72) 0 3px,transparent 3px 10%);
+  background:var(--hash) 0 0/14px 100% no-repeat,var(--hash) 100% 0/14px 100% no-repeat,
+             var(--hash) 37% 0/10px 100% no-repeat,var(--hash) 63% 0/10px 100% no-repeat;
+}
+/* textura del pasto */
+.zone::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.zone[data-side="right"]{justify-content:flex-end}
+.yd{
+  position:absolute;top:-3px;z-index:1;pointer-events:none;user-select:none;
+  font:900 clamp(3rem,8.5vw,6.2rem)/1 var(--display);letter-spacing:.2em;text-indent:.2em;
+  color:rgba(255,255,255,.9);
+}
+.yd-l{left:clamp(.2rem,3.4%,2.6rem);transform:translateY(-50%) rotate(90deg)}
+.yd-r{right:clamp(.2rem,3.4%,2.6rem);transform:translateY(-50%) rotate(-90deg)}
+
+/* ---------- Paneles (viñetas) ---------- */
+.panel{
+  position:relative;z-index:2;width:min(560px,100%);
+  background:var(--paper);border:3px solid var(--ink);box-shadow:9px 9px 0 var(--navy-deep);
+  padding:2.1rem 1.5rem 1.6rem;
+}
+.panel::after{ /* trama de puntos tipo manga en la esquina */
+  content:"";position:absolute;right:0;bottom:0;width:130px;height:130px;pointer-events:none;
+  background:radial-gradient(circle,rgba(0,34,68,.2) 1.5px,transparent 2px) 0 0/9px 9px;
+  -webkit-mask-image:linear-gradient(135deg,transparent 52%,#000);mask-image:linear-gradient(135deg,transparent 52%,#000);
+}
+.panel > *{position:relative;z-index:1}
+.marker{
+  position:absolute;z-index:2;top:-1.05rem;left:1.1rem;
+  display:flex;font:800 1.05rem/1 var(--display);letter-spacing:.03em;
+  border:3px solid var(--ink);background:var(--ink);
+}
+.marker b{background:var(--green);color:var(--navy-deep);padding:.3rem .55rem;font-weight:900}
+.marker span{color:#fff;padding:.3rem .6rem}
+h2{
+  margin:0 0 .7rem;font:900 italic clamp(2.3rem,6vw,3.3rem)/.92 var(--display);
+  text-transform:uppercase;letter-spacing:.005em;color:var(--navy);text-wrap:balance;
+}
+h3{margin:0;font:800 1.45rem/1.05 var(--display);color:var(--navy)}
+p{margin:0 0 .9rem}
+.panel p:last-child{margin-bottom:0}
+.lede{font-size:1.14rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 1.15rem;padding:0;list-style:none}
+.tags li{font:600 .86rem/1 var(--body);padding:.38rem .6rem;border:2px solid var(--navy);border-radius:999px;color:var(--navy);background:#fff}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;
+  font:800 1.2rem/1 var(--display);letter-spacing:.03em;text-decoration:none;text-transform:uppercase;
+  padding:.72rem 1.05rem;border:3px solid var(--ink);background:var(--navy);color:#fff;
+  box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn-green{background:var(--green);color:var(--navy-deep)}
+.btn-ghost{background:#fff;color:var(--navy)}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem}
+
+/* ---------- Zona de anotación local (inicio) ---------- */
+.zone.kick{display:flex;flex-direction:column;align-items:stretch;padding:0;border-top:0;background:none;min-height:calc(100vh - var(--bug-h) - var(--drive-h))}
+.zone.kick::before,.zone.kick::after{display:none}
+.ez-paint{
+  position:relative;overflow:hidden;color:#fff;flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(1.4rem,4vh,3.2rem) clamp(1.25rem,5vw,3.5rem) clamp(1.6rem,4vh,3rem);
+  background:
+    repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 26px,transparent 26px 52px),
+    var(--navy);
+}
+.kick h1{margin:0;line-height:.8}
+.ez-word{
+  display:block;font:900 italic clamp(5.4rem,min(23vw,25vh),13.5rem)/.8 var(--display);text-transform:uppercase;
+  letter-spacing:-.01em;color:var(--chalk);
+  text-shadow:.035em .035em 0 var(--green);margin-left:-.04em;
+}
+.ez-rest{display:block;margin-top:.9rem;font:800 clamp(1.5rem,3.6vw,2.4rem)/1 var(--display);letter-spacing:.02em;color:var(--green)}
+.kick-grid{display:grid;gap:2rem}
+.kick .lede{margin-top:1.3rem}
+.kick .lede{max-width:34rem;color:#e6ecef}
+.kick .btn{border-color:#fff;box-shadow:4px 4px 0 var(--green)}
+.kick .btn:hover{box-shadow:6px 6px 0 var(--green)}
+.socials{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;margin-top:1.2rem;padding:0;list-style:none;font-weight:500}
+.socials a{color:#fff;text-underline-offset:.22em;text-decoration-color:var(--green);text-decoration-thickness:2px}
+.socials a:hover{color:var(--green)}
+
+/* pantalla del estadio */
+.jumbo{align-self:start;background:#04101f;border:4px solid var(--grey);box-shadow:0 0 0 4px #04101f,0 14px 0 -4px rgba(0,0,0,.35);position:relative}
+.jumbo dl{position:relative}
+.jumbo dl::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 1.2px,rgba(4,16,31,.34) 1.7px) 0 0/5px 5px}
+.jumbo-head{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .8rem;background:var(--green);color:var(--navy-deep);font:800 1.1rem/1 var(--display);letter-spacing:.04em}
+.jumbo dl{display:grid;grid-template-columns:1fr 1fr;margin:0}
+.jumbo dl > div{padding:.85rem .8rem .8rem;border-top:2px solid #13263d}
+.jumbo dl > div:nth-child(odd){border-right:2px solid #13263d}
+.jumbo dt{font:500 .9rem/1.25 var(--body);color:#d5dde3;margin-top:.35rem}
+.jumbo dd{margin:0;font:900 clamp(2rem,5vw,2.9rem)/.9 var(--display);color:#ffd447;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(255,212,71,.45)}
+.jumbo dl{display:grid}
+.jumbo dl > div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+
+.first-ten{
+  position:relative;flex:none;height:max(180px,25vh);border-top:8px solid #fff;
+  background:var(--turf-a);display:flex;align-items:center;justify-content:center;
+}
+.hint{
+  position:relative;z-index:2;margin:0;font:800 italic 1.35rem/1.1 var(--display);color:#fff;text-align:center;
+  text-shadow:0 2px 0 rgba(0,0,0,.35);
+}
+.hint span{display:block;font-size:1.6rem;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(6px)}}
+
+/* ---------- Secciones ---------- */
+.card-me{display:flow-root}
+.rookie{
+  width:190px;margin:.2rem 0 1.2rem;background:#fff;border:3px solid var(--ink);padding:7px 7px 0;
+  transform:rotate(-3deg);box-shadow:5px 5px 0 var(--green);
+}
+.rookie img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.rookie figcaption{display:flex;justify-content:space-between;align-items:baseline;padding:.3rem .15rem .35rem;font:900 italic 1.25rem/1 var(--display);color:var(--navy)}
+.rookie figcaption small{font:700 .95rem/1 var(--display);font-style:normal;color:#4a5a6b}
+
+.jobs{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:1.05rem}
+.jobs li{padding-left:1rem;border-left:5px solid var(--green)}
+.jobs .when{display:block;font:700 1rem/1.2 var(--display);color:#4a5a6b;margin:.12rem 0 .25rem}
+.jobs p{margin:0;font-size:1rem}
+
+.skills{margin:.4rem 0 0;display:grid;gap:.75rem}
+.skills div{display:grid;grid-template-columns:7.2rem 1fr;gap:.8rem;align-items:baseline}
+.skills dt{font:800 italic 1.2rem/1.1 var(--display);color:var(--navy)}
+.skills dd{margin:0}
+.play{position:absolute!important;right:1.3rem;top:1.5rem;width:96px}
+
+/* la grada */
+.grada{position:relative;margin:-.2rem -1.5rem 1.2rem;padding:2.6rem .6rem .5rem;background:var(--navy);border-block:3px solid var(--ink);overflow:hidden}
+.pancartas{position:absolute;inset:.45rem .5rem auto;display:flex;justify-content:space-around;gap:.4rem}
+.pancartas span{font:900 italic .98rem/1 var(--display);background:#fff;color:var(--navy);padding:.3rem .5rem;border:2px solid var(--ink);white-space:nowrap}
+.pancartas span:nth-child(odd){transform:rotate(-3deg)}
+.pancartas span:nth-child(even){transform:rotate(2.5deg);background:var(--green)}
+.fans{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 7px}
+.fan{width:17px;height:23px;border-radius:9px 9px 3px 3px;background:var(--grey);position:relative;margin-top:11px}
+.fan::before{content:"";position:absolute;left:2.5px;top:-11px;width:12px;height:12px;border-radius:50%;background:var(--skin)}
+.fan:nth-child(3n){background:var(--green)}
+.fan:nth-child(4n+1){background:#fff}
+.fan:nth-child(5n+2)::before{background:#c98f62}
+.fan:nth-child(7n+3)::before{background:#8a5a3a}
+.fan.up{animation:wave .55s ease-out}
+/* guiño de anime: algunos aficionados con peinado de anime y líneas de acción durante la ola */
+.fan.anime::after{content:"";position:absolute;left:-2px;top:-19px;width:21px;height:14px;background:var(--pelo,#111);
+  clip-path:polygon(0 100%,4% 28%,20% 62%,30% 0,46% 55%,60% 4%,74% 58%,92% 22%,100% 100%)}
+.fan.anime.up{animation:wave2 .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes wave2{40%{transform:translateY(-20px) rotate(-8deg) scale(1.12)}}
+.grada::before{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg at 50% 118%,rgba(255,255,255,.2) 0 3deg,transparent 3deg 9deg)}
+.grada.hype::before{animation:lineas 1.5s ease-out}
+@keyframes lineas{12%{opacity:1}70%{opacity:.8}100%{opacity:0}}
+.grada > *{position:relative}
+.grada > .pancartas{position:absolute}
+.spark{position:absolute;z-index:2;width:16px;height:16px;background:#ffd447;pointer-events:none;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:spark .8s ease-out forwards}
+@keyframes spark{0%{transform:scale(0) rotate(0)}40%{transform:scale(1.3) rotate(40deg)}100%{transform:scale(0) rotate(90deg)}}
+@keyframes wave{35%{transform:translateY(-11px)}}
+.noise{margin-top:.8rem;text-align:center}
+.noise .btn{font-size:1.02rem;padding:.5rem .8rem}
+.trio{display:flow-root}
+.trio > div{margin-bottom:1.1rem}
+.trio > div:last-child{margin-bottom:0}
+.trio h3{margin-bottom:.2rem}
+.trio p{margin:0 0 .35rem;font-size:1rem}
+.snap{float:right;width:112px;margin:.2rem .2rem .6rem 1.1rem;border:3px solid var(--ink);transform:rotate(3deg);box-shadow:4px 4px 0 var(--green)}
+.snap img{aspect-ratio:1;object-fit:cover}
+.textlink{font-weight:600;color:var(--navy);text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:.2em}
+.textlink:hover{background:var(--green)}
+
+/* banderas en las gradas (solo pantallas anchas) */
+.flag{display:none}
+@media (min-width:1400px){
+  .flag{
+    display:block;position:absolute;top:34%;z-index:3;width:112px;text-align:center;
+    font:900 italic 1.15rem/1.02 var(--display);text-transform:uppercase;
+    background:#fff;color:var(--navy);border:3px solid var(--ink);padding:.5rem .4rem;box-shadow:4px 4px 0 rgba(0,0,0,.5);
+  }
+  .flag-l{right:calc(100% + 30px);transform:rotate(-5deg)}
+  .flag-r{left:calc(100% + 30px);transform:rotate(4deg);background:var(--green)}
+}
+
+/* ---------- Zona de anotación rival (contacto) ---------- */
+.zone.td{
+  display:block;border-top:10px solid #fff;padding:5rem 1.25rem 5rem;overflow:hidden;
+  background:repeating-linear-gradient(115deg,rgba(0,34,68,.07) 0 26px,transparent 26px 52px),var(--green);
+}
+.zone.td::before,.zone.td::after{display:none}
+.td-word{
+  margin:0 0 1.6rem -.03em;font:900 italic clamp(3.6rem,15.5vw,11rem)/.8 var(--display);text-transform:uppercase;
+  color:var(--navy);text-shadow:.03em .03em 0 #fff;position:relative;z-index:2;
+}
+.mail-line{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;margin-top:1.1rem;font-weight:500}
+.mail-line code{font:600 1rem var(--body);background:#eef1e6;padding:.2rem .45rem;border:2px solid var(--ink)}
+.linkbtn{font:600 .98rem var(--body);color:var(--navy);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:.2em}
+.xp{min-height:1.5em;margin:.9rem 0 0;font:800 italic 1.2rem/1.2 var(--display);color:#2a6d12}
+
+/* ---------- Jugador ---------- */
+.runner{
+  position:fixed;z-index:55;pointer-events:none;
+  left:0;bottom:40px;width:32px;
+  transform:translateX(var(--rx,10px));
+}
+.runner svg{display:block;width:100%;height:auto;overflow:visible}
+.r-leg,.r-arm,.r-body,.r-armup{transform-box:fill-box}
+.r-leg{transform-origin:50% 0}
+.r-arm{transform-origin:50% 8%}
+.r-lines{opacity:0;transition:opacity .15s}
+.r-ball,.r-armup{opacity:0}
+.runner.running .r-leg-l{animation:step .34s linear infinite}
+.runner.running .r-leg-r{animation:step .34s linear infinite -.17s}
+.runner.running .r-arm-l{animation:pump .34s ease-in-out infinite -.17s}
+.runner.running .r-arm-r{animation:pump .34s ease-in-out infinite}
+.runner.running .r-body{animation:bob .17s ease-in-out infinite alternate}
+.runner.running .r-lines{opacity:1}
+@keyframes step{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.62)}}
+@keyframes pump{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-22deg)}}
+@keyframes bob{to{transform:translateY(-3px)}}
+.runner.caught .r-arm{opacity:0}
+.runner.caught .r-armup,.runner.caught .r-ball{opacity:1}
+.runner.caught .r-body{animation:hop .5s ease-out 3}
+@keyframes hop{40%{transform:translateY(-16px)}}
+
+@media (min-width:1100px){
+  .runner{z-index:30;bottom:auto;left:0;top:0;width:128px;
+    transform:translate(var(--rx,50vw),var(--ry,60vh)) rotate(var(--lean,0deg));
+    transition:transform .75s cubic-bezier(.3,.9,.3,1)}
+  .runner.follow{transition:none}
+  .zone{padding-inline:15%}
+  .panel{padding:2.3rem 2rem 1.9rem}
+  .grada{margin-inline:-2rem}
+  .kick-grid{grid-template-columns:1.2fr .8fr;align-items:center;gap:3rem}
+  .hint{transform:translateX(13.5rem);text-align:left}
+  .hint span{display:inline-block;margin-right:.5rem;font-size:1.2rem}
+  .zone.td{padding-inline:15%}
+}
+@media (min-width:560px){
+  .rookie{float:left;margin:.3rem 1.6rem .7rem .2rem}
+}
+
+/* ---------- Efectos del touchdown ---------- */
+.flyball{position:fixed;left:0;top:0;z-index:40;width:44px;pointer-events:none;opacity:0}
+.confetti{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.td-flash{
+  position:fixed;z-index:46;left:50%;top:42%;pointer-events:none;white-space:nowrap;
+  font:900 italic clamp(3.4rem,13vw,9rem)/1 var(--display);text-transform:uppercase;color:#fff;
+  -webkit-text-stroke:8px var(--navy-deep);paint-order:stroke fill;text-shadow:8px 8px 0 var(--green);
+  transform:translate(-50%,-50%) scale(0) rotate(-6deg);opacity:0;
+}
+.td-flash.go{animation:flash 1.7s cubic-bezier(.2,1.4,.3,1) forwards}
+@keyframes flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-6deg)}18%,72%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-6deg)}100%{opacity:0;transform:translate(-50%,-70%) scale(1.08) rotate(-6deg)}}
+
+/* ---------- Avance del balón (navegación) ---------- */
+.drive{
+  position:fixed;inset:auto 0 0 0;height:var(--drive-h);z-index:50;
+  background:var(--navy-deep);border-top:3px solid var(--green);padding:46px 8px 6px;
+}
+.track{position:relative;height:100%;max-width:1120px;margin:0 auto}
+.drive ol{display:grid;grid-template-columns:repeat(11,1fr);height:100%;margin:0;padding:0;list-style:none;border:2px solid #fff}
+.drive li{display:contents}
+.drive a{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;padding-bottom:2px;
+  text-decoration:none;color:rgba(255,255,255,.85);background:var(--turf-b);border-left:2px solid rgba(255,255,255,.75);min-width:0;
+}
+.drive li:nth-child(even) a{background:var(--turf-a)}
+.drive li:first-child a{background:var(--navy);border-left:0}
+.drive li:last-child a{background:var(--green);color:var(--navy-deep)}
+.drive .n{font:900 1.02rem/1 var(--display)}
+.drive .t{display:none;font:600 .7rem/1 var(--body);white-space:nowrap}
+.drive a:hover,.drive a[aria-current="true"]{color:#fff;box-shadow:inset 0 -4px 0 #fff}
+.drive li:last-child a:hover,.drive li:last-child a[aria-current="true"]{color:var(--navy-deep);box-shadow:inset 0 -4px 0 var(--navy)}
+.drive-ball{display:none;position:absolute;top:-15px;left:0;width:28px;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.5))}
+@media (min-width:860px){.drive .t{display:block}.drive .n{font-size:.95rem}}
+@media (min-width:1100px){:root{--drive-h:64px}.drive{padding-top:12px}.drive-ball{display:block}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
-    <div class="container mt-5">
-    
-        <div class="row d-flex justify-content-center">
-            
-            <div class="col-md-7">
-                
-                <div class="card p-3 py-4">
-                    
-                    <div class="text-center">
-                        <img src="meyer.png" width="150" class="img-fluid rounded-circle">
-                    </div>
-                    
-                    <div class="text-center mt-3">
-                        <span class="bg-secondary p-1 px-4 rounded text-white">Pro</span>
-                        <h5 class="mt-2 mb-0">Meyer Hemilson</h5>
-                        <span>Programador web</span>
-                        
-                        <div class="px-4 mt-1">
-                            <p class="fonts"> Soy un programador web junior con experiencia en desarrollo front-end y back-end. Tengo conocimientos en lenguajes de programación como HTML, CSS y JavaScript. Me encanta aprender nuevas tecnologías y estoy constantemente actualizándome en cuanto a las últimas tendencias en el desarrollo web. Me gusta trabajar en equipo y colaborar en proyectos para lograr un resultado exitoso. Estoy dispuesto a aprender y crecer en mi carrera como programador web. </p>
-                        
-                        </div>
-                        
-                         <ul class="social-list">
-                            <li><i class="fa fa-dribbble"></i>
-                            <a href="https://www.facebook.com/meyer.hemilson">    
-                            <img src="Facebook.png" alt="texto alternativo" width="50">
-                            </a>    
-                        </li>
-                            <li><i class="fa fa-dribbble"></i>
-                            <a href="https://www.instagram.com/meyerhemilson/">    
-                            <img src="ig.jpeg" alt="texto alternativo" width="50">
-                            </a>    
-                        </li>
-                            <li><i class="fa fa-dribbble"></i>
-                            <a href="https://www.linkedin.com/in/meyer-hemilson-89809a254/.com">    
-                            <img src="in.png" alt="texto alternativo" width="50">
-                            </a>    
-                        </li>
-                        </ul>
-                        
-                        <div class="buttons">
-                            
-                            <button class="btn btn-outline-primary px-4">Mensaje</button>
-                            <button class="btn btn-primary px-4 ms-3">Contacto</button>
-                        </div>
-                        
-                        
-                    </div>
-                    
-                   
-                    
-                    
-                </div>
-                
-            </div>
-            
+
+<header class="bug">
+  <a class="bug-team" href="#kickoff" aria-label="Meyer, ir al inicio">MHR <span class="bug-score" id="score" aria-live="polite">0</span></a>
+  <div class="bug-sit">
+    <span class="bug-yard" id="bugYard">Kickoff</span>
+    <span class="bug-name" id="bugName">Inicio</span>
+  </div>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" aria-pressed="true">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main class="field" id="field">
+
+  <!-- ZONA DE ANOTACIÓN: inicio -->
+  <section class="zone kick" id="kickoff">
+    <div class="ez-paint">
+      <div class="kick-grid">
+        <div>
+          <h1><span class="ez-word">Meyer</span><span class="ez-rest">Hemilson Rosenthal</span></h1>
+          <p class="lede" data-i18n="hero.lede">Estudio Matemáticas Aplicadas y Ciencia de Datos en el ITAM. Trabajo con bases de datos, modelos y tableros. Varios de mis proyectos empezaron con una pregunta sobre deportes.</p>
+          <div class="btn-row">
+            <a class="btn btn-green" href="#y30a" data-i18n="hero.b1">Ver proyectos</a>
+            <a class="btn" href="mailto:meyer.hemilson@gmail.com" data-mail data-i18n="hero.b2">Escribirme</a>
+            <a class="btn btn-ghost" href="cv-meyer-hemilson.pdf" target="_blank" rel="noopener" data-i18n="hero.b3">Abrir mi CV</a>
+          </div>
+          <ul class="socials">
+            <li><a href="https://github.com/Meyer03" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/meyer-hemilson-rosenthal-89809a254/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/puente_matematico" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
         </div>
-        
+        <div class="jumbo" role="group" aria-label="Marcador">
+          <div class="jumbo-head"><span data-i18n="jumbo.title">Pantalla del estadio</span><span>#11 WR</span></div>
+          <dl>
+            <div><dt data-i18n="jumbo.s1">semestre en el ITAM</dt><dd>5.º</dd></div>
+            <div><dt data-i18n="jumbo.s2">años trabajando, desde 2021</dt><dd>5</dd></div>
+            <div><dt data-i18n="jumbo.s3">batallas ganadas en Clash Royale</dt><dd>16,849</dd></div>
+            <div><dt data-i18n="jumbo.s4">mejor puesto mundial en Clash Royale</dt><dd>#429</dd></div>
+          </dl>
+        </div>
+      </div>
     </div>
+    <div class="first-ten" id="firstTen">
+      <p class="hint"><span aria-hidden="true">▼</span><b data-i18n="hero.hint">Baja para avanzar el balón</b></p>
+    </div>
+  </section>
+
+  <!-- 10: quién soy -->
+  <section class="zone" id="y10a" data-side="left">
+    <span class="yd yd-l" aria-hidden="true">10</span><span class="yd yd-r" aria-hidden="true">10</span>
+    <span class="flag flag-l" aria-hidden="true">El Crck<br>#429</span>
+    <article class="panel">
+      <div class="marker"><b data-i18n="m.10">Yarda 10</b><span data-i18n="m.10t">El receptor</span></div>
+      <h2 data-i18n="me.h">Quién soy</h2>
+      <div class="card-me">
+        <figure class="rookie">
+          <img src="img/meyer.jpg" alt="Foto de Meyer Hemilson" width="720" height="900" data-i18n-alt="me.alt">
+          <figcaption>#11 <small>WR · ITAM</small></figcaption>
+        </figure>
+        <div>
+          <p data-i18n="me.p1">Soy Meyer. Vivo en la Ciudad de México y voy en quinto semestre en el ITAM.</p>
+          <p data-i18n="me.p2">Estudio Matemáticas Aplicadas y Ciencia de Datos, con una combinación de formación analítica y experiencia operativa. He desarrollado habilidades en Python y SQL para el análisis de datos, al mismo tiempo que he participado en procesos financieros y administrativos que me han permitido entender cómo funcionan las organizaciones desde dentro.</p>
+          <p data-i18n="me.p3">Me interesa construir una carrera en la intersección entre datos, estrategia y ejecución, participando en proyectos que generen impacto real.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 20: experiencia -->
+  <section class="zone" id="y20a" data-side="right">
+    <span class="yd yd-l" aria-hidden="true">20</span><span class="yd yd-r" aria-hidden="true">20</span>
+    <span class="flag flag-r" aria-hidden="true">ITAM</span>
+    <article class="panel">
+      <div class="marker"><b data-i18n="m.20">Yarda 20</b><span data-i18n="m.20t">Experiencia</span></div>
+      <h2 data-i18n="xp.h">Experiencia</h2>
+      <ul class="jobs">
+        <li>
+          <h3 data-i18n="xp.j1">Becario en Movilidad de Carga, Grupo Traxión</h3>
+          <span class="when" data-i18n="xp.j1w">2026 a la fecha</span>
+          <p data-i18n="xp.j1p">Construyo agentes de IA para la división, como uno que audita las juntas diarias de arranque operativo, y el cerebro financiero de Planeación Financiera.</p>
+        </li>
+        <li>
+          <h3 data-i18n="xp.j2">Tesorero, Naran Xadul</h3>
+          <span class="when" data-i18n="xp.j2w">Julio de 2025 a la fecha</span>
+          <p data-i18n="xp.j2p">Gestiono los pagos, reviso los estados de cuenta y actualizo los registros financieros.</p>
+        </li>
+        <li>
+          <h3 data-i18n="xp.j3">Mensajería conversacional, Naran Xadul</h3>
+          <span class="when" data-i18n="xp.j3w">Agosto de 2021 a la fecha</span>
+          <p data-i18n="xp.j3p">Hago el newsletter de la empresa y automatizo su envío por WhatsApp.</p>
+        </li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- 30: Stuff+ -->
+  <section class="zone" id="y30a" data-side="left">
+    <span class="yd yd-l" aria-hidden="true">30</span><span class="yd yd-r" aria-hidden="true">30</span>
+    <article class="panel">
+      <div class="marker"><b data-i18n="m.30">Yarda 30</b><span data-i18n="m.30t">Hackathon, en equipo</span></div>
+      <h2>Stuff+ <span data-i18n="p1.h">de altura</span></h2>
+      <p class="lede" data-i18n="p1.p1">Un modelo Stuff+ de pitcheo ajustado a las condiciones de altitud.</p>
+      <p data-i18n="p1.p2">Hecho en equipo para el hackathon de los Diablos Rojos, Estadio Harp Helú.</p>
+      <ul class="tags"><li>Python</li><li>Trackman</li><li data-i18n="p1.t3">Liga Mexicana de Beisbol</li><li>Stuff+</li></ul>
+      <a class="btn" href="https://github.com/goldzweigarie-bit/2026-ISAC-Hackathon---Diablos-Rojos-WAR_ROOM" target="_blank" rel="noopener" data-i18n="b.repo">Ver el repositorio</a>
+    </article>
+  </section>
+
+  <!-- 40: NFL DB + API -->
+  <section class="zone" id="y40a" data-side="right">
+    <span class="yd yd-l" aria-hidden="true">40</span><span class="yd yd-r" aria-hidden="true">40</span>
+    <span class="flag flag-l" aria-hidden="true">16,849<br data-keep>W</span>
+    <article class="panel">
+      <div class="marker"><b data-i18n="m.40">Yarda 40</b><span data-i18n="m.40t">Proyecto final, ITAM</span></div>
+      <h2 data-i18n="p2.h">Base de datos y API de la NFL</h2>
+      <p class="lede" data-i18n="p2.p1">Proyecto académico del ITAM: más de 11,000 entradas de estadísticas de la NFL en PostgreSQL, normalizadas de 2NF a 4NF, con dashboards y una página web en Streamlit.</p>
+      <p data-i18n="p2.p2">También tiene una API REST con FastAPI para consultar y editar los datos de 9 tablas. La API corre en Render y la base está en Neon.</p>
+      <ul class="tags"><li>Python</li><li>pandas</li><li>matplotlib</li><li>PostgreSQL</li><li>Streamlit</li><li>FastAPI</li><li>Render</li><li>Neon</li></ul>
+      <a class="btn" href="https://github.com/Meyer03/2026-05-15-proyecto-final-bd-cv" target="_blank" rel="noopener" data-i18n="b.repo">Ver el repositorio</a>
+    </article>
+  </section>
+
+  <!-- 50: arbitraje de talento -->
+  <section class="zone" id="y50" data-side="left">
+    <span class="yd yd-l" aria-hidden="true">50</span><span class="yd yd-r" aria-hidden="true">50</span>
+    <span class="flag flag-r" aria-hidden="true">Seattle</span>
+    <article class="panel">
+      <div class="marker"><b data-i18n="m.50">Medio campo</b><span data-i18n="m.50t">Proyecto académico, ITAM</span></div>
+      <h2 data-i18n="p3.h">Arbitraje de talento en la NFL</h2>
+      <p class="lede" data-i18n="p3.p1">¿Qué jugadores de la NFL rinden más de lo que cobran? Recopilé sus salarios con web scraping y los comparé con sus estadísticas de juego.</p>
+      <p data-i18n="p3.p2">Usé regresión lineal y K-Means para identificar jugadores cuyo sueldo parecía bajo para su rendimiento.</p>
+      <ul class="tags"><li>Web scraping</li><li data-i18n="p3.t2">Regresión lineal</li><li>K-Means</li><li>scikit-learn</li></ul>
+      <a class="btn" href="https://github.com/Meyer03/2025-11-19-arbitraje-talento-nfl" target="_blank" rel="noopener" data-i18n="b.repo">Ver el repositorio</a>
+    </article>
+  </section>
+
+  <!-- 40: puente matemático -->
+  <section class="zone" id="y40b" data-side="right">
+    <span class="yd yd-l" aria-hidden="true">40</span><span class="yd yd-r" aria-hidden="true">40</span>
+    <article class="panel">
+      <div class="marker"><b data-i18n="m.40">Yarda 40</b><span data-i18n="m.40bt">Divulgación, ITAM</span></div>
+      <h2>@puente_matematico</h2>
+      <p class="lede" data-i18n="p4.p1">Hago divulgación matemática en Instagram con ejemplos e ilustraciones.</p>
+      <p data-i18n="p4.p2">Preparo las publicaciones y llevo la cuenta.</p>
+      <ul class="tags"><li data-i18n="p4.t1">Divulgación</li><li data-i18n="p4.t2">Matemáticas</li><li>Instagram</li></ul>
+      <a class="btn" href="https://www.instagram.com/puente_matematico" target="_blank" rel="noopener" data-i18n="b.ig">Ver la cuenta</a>
+    </article>
+  </section>
+
+  <!-- 30: skills -->
+  <section class="zone" id="y30b" data-side="left">
+    <span class="yd yd-l" aria-hidden="true">30</span><span class="yd yd-r" aria-hidden="true">30</span>
+    <span class="flag flag-l" aria-hidden="true" data-i18n="flag.go">Vamos, 11</span>
+    <article class="panel">
+      <div class="marker"><b data-i18n="m.30">Yarda 30</b><span data-i18n="m.30bt">Skills</span></div>
+      <svg class="play" viewBox="0 0 108 96" aria-hidden="true" fill="none" stroke="#002244" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 82V44L58 14" stroke="#69BE28" stroke-width="4"/><path d="M47 13l12 0-4 11" stroke="#69BE28" stroke-width="4"/>
+        <circle cx="16" cy="86" r="6" fill="#69BE28" stroke="#002244"/>
+        <circle cx="42" cy="86" r="6"/><circle cx="60" cy="86" r="6"/><circle cx="78" cy="86" r="6"/>
+        <path d="M36 62l10 10M46 62l-10 10M66 56l10 10M76 56l-10 10M88 30l10 10M98 30l-10 10"/>
+      </svg>
+      <h2 data-i18n="sk.h">Mi playbook</h2>
+      <dl class="skills">
+        <div><dt data-i18n="sk.d1">Escribo en</dt><dd>Python (pandas, scikit-learn) <span data-i18n="sk.and">y</span> SQL.</dd></div>
+        <div><dt data-i18n="sk.d2">Construyo</dt><dd data-i18n="sk.v2">Agentes de IA, bases en PostgreSQL, APIs con FastAPI y tableros en Power BI.</dd></div>
+        <div><dt data-i18n="sk.d5">Agentes de IA</dt><dd data-i18n="sk.v5">Google ADK, RAG, servidores MCP, n8n y la API de Claude.</dd></div>
+        <div><dt data-i18n="sk.d6">Curso</dt><dd data-i18n="sk.v6">I.A. Agéntica, en el ITAM.</dd></div>
+        <div><dt data-i18n="sk.d3">Uso diario</dt><dd data-i18n="sk.v3">Excel y Google Sheets para el seguimiento y la automatización de tareas.</dd></div>
+        <div><dt data-i18n="sk.d4">Hablo</dt><dd data-i18n="sk.v4">Español (nativo) e inglés (intermedio-avanzado).</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- 20: la afición -->
+  <section class="zone" id="y20b" data-side="right">
+    <span class="yd yd-l" aria-hidden="true">20</span><span class="yd yd-r" aria-hidden="true">20</span>
+    <article class="panel">
+      <div class="marker"><b data-i18n="m.20">Yarda 20</b><span data-i18n="m.20bt">Las gradas</span></div>
+      <h2 data-i18n="fan.h">Fuera del trabajo</h2>
+      <div class="grada">
+        <div class="pancartas" aria-hidden="true"><span>El Crck</span><span>ITAM</span><span>Seattle</span><span>JSN 11</span></div>
+        <div class="fans" id="fans" aria-hidden="true"></div>
+        <div class="noise"><button class="btn btn-green" type="button" id="noiseBtn" data-i18n="fan.btn">Hacer la ola</button></div>
+      </div>
+      <div class="trio">
+        <figure class="snap"><img src="img/aficion.jpg" alt="Meyer con la playera de México afuera de un estadio" width="600" height="600" data-i18n-alt="fan.alt"></figure>
+        <div>
+          <h3 data-i18n="fan.finh">Finanzas</h3>
+          <p data-i18n="fan.fin">Me interesan las inversiones y entender cómo funcionan las empresas.</p>
+        </div>
+        <div>
+          <h3>Gym</h3>
+          <p data-i18n="fan.gym">Llevo 8 años entrenando fuerza y hace poco hice un HYROX.</p>
+        </div>
+        <div>
+          <h3 data-i18n="fan.nflh">Futbol americano</h3>
+          <p data-i18n="fan.nfl">Sigo a los Seattle Seahawks.</p>
+        </div>
+        <div>
+          <h3>Clash Royale</h3>
+          <p data-i18n="fan.cr">Juego como <b>El Crck</b>. Llegué al puesto 429 del mundo y he ganado 16,849 batallas.</p>
+          <a class="textlink" href="https://royaleapi.com/player/JCRCVU9V" target="_blank" rel="noopener" data-i18n="fan.crl">Ver mi perfil en RoyaleAPI</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 10: zona roja -->
+  <section class="zone" id="y10b" data-side="left">
+    <span class="yd yd-l" aria-hidden="true">10</span><span class="yd yd-r" aria-hidden="true">10</span>
+    <span class="flag flag-r" aria-hidden="true" data-i18n="flag.loud">¡Ruido!</span>
+    <article class="panel">
+      <div class="marker"><b data-i18n="m.10">Yarda 10</b><span data-i18n="m.10bt">Zona roja</span></div>
+      <h2 data-i18n="rz.h">CV y perfiles</h2>
+      <p class="lede" data-i18n="rz.p">Mi experiencia y formación están en el CV. También puedes ver mis repositorios en GitHub o encontrarme en LinkedIn.</p>
+      <div class="btn-row">
+        <a class="btn btn-green" href="cv-meyer-hemilson.pdf" target="_blank" rel="noopener" data-i18n="rz.b1">Abrir mi CV en PDF</a>
+        <a class="btn" href="https://github.com/Meyer03" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/meyer-hemilson-rosenthal-89809a254/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ZONA DE ANOTACIÓN: contacto -->
+  <section class="zone td" id="touchdown" data-side="left">
+    <h2 class="td-word" data-i18n="td.word">Contáctame</h2>
+    <article class="panel">
+      <div class="marker"><b>Touchdown</b><span data-i18n="m.tdt">Tu turno</span></div>
+      <p class="lede" data-i18n="td.p">Si quieres platicar de un proyecto, una oportunidad de trabajo o de la NFL, escríbeme.</p>
+      <div class="btn-row">
+        <a class="btn btn-green" id="mailBtn" href="mailto:meyer.hemilson@gmail.com" data-mail>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
+          <span data-i18n="td.b">Mandarme un correo</span>
+        </a>
+        <button class="btn btn-ghost" type="button" id="replayBtn" data-i18n="td.replay">Ver la repetición</button>
+      </div>
+      <p class="mail-line"><code id="mailAddr">meyer.hemilson@gmail.com</code><button class="linkbtn" type="button" id="copyBtn" data-i18n="td.copy">Copiar correo</button></p>
+      <p class="xp" id="xp" aria-live="polite"></p>
+    </article>
+  </section>
+</main>
+
+<!-- El jugador: yo, de receptor con el 11 -->
+<div class="runner" id="runner" aria-hidden="true">
+  <svg viewBox="0 0 120 170">
+    <g class="r-lines" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9">
+      <path d="M14 2v22M106 6v20M4 34v14M116 40v12"/>
+    </g>
+    <ellipse cx="60" cy="163" rx="30" ry="6" fill="rgba(0,0,0,.3)"/>
+    <g class="r-body">
+      <g class="r-leg r-leg-l"><rect x="40" y="108" width="17" height="34" rx="7" fill="#A5ACAF" stroke="#06172b" stroke-width="2.5"/><rect x="40" y="128" width="17" height="17" rx="5" fill="#002244" stroke="#06172b" stroke-width="2.5"/><rect x="36" y="142" width="23" height="12" rx="6" fill="#69BE28" stroke="#06172b" stroke-width="2.5"/></g>
+      <g class="r-leg r-leg-r"><rect x="63" y="108" width="17" height="34" rx="7" fill="#A5ACAF" stroke="#06172b" stroke-width="2.5"/><rect x="63" y="128" width="17" height="17" rx="5" fill="#002244" stroke="#06172b" stroke-width="2.5"/><rect x="61" y="142" width="23" height="12" rx="6" fill="#69BE28" stroke="#06172b" stroke-width="2.5"/></g>
+      <!-- brazos abajo -->
+      <g class="r-arm r-arm-l"><rect x="19" y="62" width="16" height="26" rx="8" fill="#002244" stroke="#06172b" stroke-width="2.5"/><rect x="20.5" y="82" width="13" height="20" rx="6.5" fill="#f0c7a3" stroke="#06172b" stroke-width="2.5"/><circle cx="27" cy="104" r="7.5" fill="#69BE28" stroke="#06172b" stroke-width="2.5"/></g>
+      <g class="r-arm r-arm-r"><rect x="85" y="62" width="16" height="26" rx="8" fill="#002244" stroke="#06172b" stroke-width="2.5"/><rect x="86.5" y="82" width="13" height="20" rx="6.5" fill="#f0c7a3" stroke="#06172b" stroke-width="2.5"/><circle cx="93" cy="104" r="7.5" fill="#69BE28" stroke="#06172b" stroke-width="2.5"/></g>
+      <!-- brazos arriba (touchdown) -->
+      <g class="r-armup"><rect x="17" y="40" width="16" height="30" rx="8" fill="#002244" stroke="#06172b" stroke-width="2.5" transform="rotate(-14 25 68)"/><rect x="11" y="22" width="13" height="22" rx="6.5" fill="#f0c7a3" stroke="#06172b" stroke-width="2.5" transform="rotate(-14 25 68)"/><circle cx="12" cy="20" r="7.5" fill="#69BE28" stroke="#06172b" stroke-width="2.5"/>
+        <rect x="87" y="40" width="16" height="30" rx="8" fill="#002244" stroke="#06172b" stroke-width="2.5" transform="rotate(14 95 68)"/><rect x="96" y="22" width="13" height="22" rx="6.5" fill="#f0c7a3" stroke="#06172b" stroke-width="2.5" transform="rotate(14 95 68)"/><circle cx="108" cy="20" r="7.5" fill="#69BE28" stroke="#06172b" stroke-width="2.5"/></g>
+      <!-- jersey -->
+      <rect x="37" y="104" width="46" height="13" rx="5" fill="#A5ACAF" stroke="#06172b" stroke-width="2.5"/>
+      <path d="M33 62Q60 52 87 62L84 108Q60 114 36 108Z" fill="#002244" stroke="#06172b" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M34 63Q41 59 48 57.5L46 66 34 71Z" fill="#69BE28"/><path d="M86 63Q79 59 72 57.5L74 66 86 71Z" fill="#69BE28"/>
+      <path d="M50 57.5Q60 67 70 57.5" stroke="#69BE28" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <text x="60" y="100" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-weight="900" font-size="32" fill="#fff">11</text>
+      <!-- cabeza -->
+      <rect x="53" y="44" width="14" height="14" fill="#e3b38c" stroke="#06172b" stroke-width="2.5"/>
+      <circle cx="37" cy="34" r="5.5" fill="#f0c7a3" stroke="#06172b" stroke-width="2.5"/><circle cx="83" cy="34" r="5.5" fill="#f0c7a3" stroke="#06172b" stroke-width="2.5"/>
+      <rect x="38" y="9" width="44" height="43" rx="19" fill="#f0c7a3" stroke="#06172b" stroke-width="2.5"/>
+      <!-- pelo rizado -->
+      <g fill="#2b1d15" stroke="#06172b" stroke-width="2">
+        <path d="M35 30C29 9 46 0 60 3 75 -1 92 9 85 30 82 21 76 17 70 20 66 13 55 13 51 20 45 16 38 20 35 30Z"/>
+        <circle cx="42" cy="13" r="7.5"/><circle cx="53" cy="6" r="8"/><circle cx="66" cy="5" r="8"/><circle cx="78" cy="12" r="7.5"/>
+      </g>
+      <path d="M49 13q5 9 11 3q5 7 11 0M56 16q3 5 8 1" stroke="#4a372b" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M43.5 28.5q6-4 12-1M64.5 27.5q6-3 12 1" stroke="#2b1d15" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="50" cy="35" r="2.8" fill="#2b1d15"/><circle cx="70" cy="35" r="2.8" fill="#2b1d15"/>
+      <path d="M53 43.5q7 5 14 0" stroke="#7a3b2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <!-- balón atrapado -->
+      <g class="r-ball" transform="rotate(-24 108 6)"><ellipse cx="108" cy="6" rx="15" ry="9.5" fill="#8a4b22" stroke="#06172b" stroke-width="2.5"/><path d="M101 6h14M104 3.5v5M108 3.5v5M112 3.5v5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>
+    </g>
+  </svg>
+</div>
+
+<svg class="flyball" id="flyball" viewBox="0 0 44 28" aria-hidden="true"><ellipse cx="22" cy="14" rx="20" ry="12" fill="#8a4b22" stroke="#06172b" stroke-width="2.5"/><path d="M13 14h18M17 11v6M22 11v6M27 11v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<div class="td-flash" id="tdFlash" aria-hidden="true">Touchdown!</div>
+
+<!-- Avance del balón: también es el menú -->
+<nav class="drive" aria-label="Secciones de la página" id="drive">
+  <div class="track">
+  <ol>
+    <li><a href="#kickoff"><span class="n">★</span><span class="t" data-i18n="n.0">Inicio</span></a></li>
+    <li><a href="#y10a"><span class="n">10</span><span class="t" data-i18n="n.1">Quién soy</span></a></li>
+    <li><a href="#y20a"><span class="n">20</span><span class="t" data-i18n="n.2">Experiencia</span></a></li>
+    <li><a href="#y30a"><span class="n">30</span><span class="t">Stuff+</span></a></li>
+    <li><a href="#y40a"><span class="n">40</span><span class="t" data-i18n="n.4">NFL + API</span></a></li>
+    <li><a href="#y50"><span class="n">50</span><span class="t" data-i18n="n.5">Arbitraje</span></a></li>
+    <li><a href="#y40b"><span class="n">40</span><span class="t" data-i18n="n.6">Puente</span></a></li>
+    <li><a href="#y30b"><span class="n">30</span><span class="t">Skills</span></a></li>
+    <li><a href="#y20b"><span class="n">20</span><span class="t" data-i18n="n.8">Intereses</span></a></li>
+    <li><a href="#y10b"><span class="n">10</span><span class="t">CV</span></a></li>
+    <li><a href="#touchdown"><span class="n">TD</span><span class="t" data-i18n="n.10">Contacto</span></a></li>
+  </ol>
+  <svg class="drive-ball" id="driveBall" viewBox="0 0 44 28" aria-hidden="true"><ellipse cx="22" cy="14" rx="20" ry="12" fill="#8a4b22" stroke="#fff" stroke-width="2.5"/><path d="M13 14h18M17 11v6M22 11v6M27 11v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+  </div>
+</nav>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const desktop = matchMedia("(min-width: 1100px)");
+
+  /* ============ Idioma ============ */
+  const EN = {
+    "hero.lede": "I study Applied Mathematics and Data Science at ITAM. I work with databases, models and dashboards. Several of my projects started with a question about sports.",
+    "hero.b1": "See projects", "hero.b2": "Email me", "hero.b3": "Open my CV",
+    "hero.hint": "Scroll to move the ball downfield",
+    "jumbo.title": "Stadium screen",
+    "jumbo.s1": "semester at ITAM", "jumbo.s2": "years working, since 2021",
+    "jumbo.s3": "battles won in Clash Royale", "jumbo.s4": "best global rank in Clash Royale",
+    "m.10": "10-yard line", "m.20": "20-yard line", "m.30": "30-yard line", "m.40": "40-yard line", "m.50": "Midfield",
+    "m.10t": "The receiver", "m.20t": "Experience", "m.30t": "Hackathon, team project", "m.40t": "Final project, ITAM",
+    "m.50t": "Class project, ITAM", "m.40bt": "Math outreach, ITAM", "m.30bt": "Skills", "m.20bt": "The stands",
+    "m.10bt": "Red zone", "m.tdt": "Your turn",
+    "me.h": "Who I am",
+    "me.p1": "I'm Meyer. I live in Mexico City and I'm in my fifth semester at ITAM.",
+    "me.p2": "I study Applied Mathematics and Data Science, combining analytical training with operational experience. I've built skills in Python and SQL for data analysis while taking part in financial and administrative processes that showed me how organizations work from the inside.",
+    "me.p3": "I want to build a career at the intersection of data, strategy and execution, working on projects with real impact.",
+    "xp.h": "Experience",
+    "xp.j1": "Intern in Freight Mobility, Grupo Traxión", "xp.j1w": "2026 to present",
+    "xp.j1p": "I build AI agents for the division, such as one that audits the daily operations kickoff meetings, and the financial brain for Financial Planning.",
+    "xp.j2": "Treasurer, Naran Xadul", "xp.j2w": "July 2025 to present",
+    "xp.j2p": "I manage payments, review bank statements and update financial records.",
+    "xp.j3": "Conversational messaging, Naran Xadul", "xp.j3w": "August 2021 to present",
+    "xp.j3p": "I produce the company newsletter and automate its delivery over WhatsApp.",
+    "p1.h": "at altitude",
+    "p1.p1": "A Stuff+ pitching model adjusted for altitude conditions.",
+    "p1.p2": "Built as a team for the Diablos Rojos hackathon, Estadio Harp Helú.",
+    "p1.t3": "Mexican Baseball League",
+    "b.repo": "See the repository", "b.ig": "See the account",
+    "p2.h": "NFL database and API",
+    "p2.p1": "An academic project at ITAM: more than 11,000 NFL stat entries in PostgreSQL, normalized from 2NF to 4NF, with dashboards and a web page in Streamlit.",
+    "p2.p2": "It also has a REST API built with FastAPI to query and edit data across nine tables. The API runs on Render and the database is hosted on Neon.",
+    "p3.h": "Talent arbitrage in the NFL",
+    "p3.p1": "Which NFL players outperform their salaries? I scraped salary data and compared it with on-field statistics.",
+    "p3.p2": "I used linear regression and K-Means to identify players whose salaries appeared low for their performance.",
+    "p3.t2": "Linear regression",
+    "p4.p1": "I explain math on Instagram using examples and illustrations.",
+    "p4.p2": "I create the posts and run the account.",
+    "p4.t1": "Outreach", "p4.t2": "Math",
+    "flag.go": "Go, 11", "flag.loud": "Get loud!",
+    "sk.h": "My playbook", "sk.and": "and",
+    "sk.d1": "I write", "sk.d2": "I build", "sk.d3": "Daily use", "sk.d4": "I speak",
+    "sk.v2": "AI agents, PostgreSQL databases, FastAPI APIs and Power BI dashboards.",
+    "sk.v3": "Excel and Google Sheets for tracking work and automating tasks.",
+    "sk.v4": "Spanish (native) and English (upper-intermediate).",
+    "fan.h": "Outside of work", "fan.btn": "Start the wave",
+    "fan.cr": "I play as <b>El Crck</b>. I reached No. 429 in the world and have won 16,849 battles.",
+    "fan.crl": "See my profile on RoyaleAPI",
+    "fan.nflh": "Football",
+    "fan.nfl": "I follow the Seattle Seahawks.",
+    "rz.h": "CV and profiles",
+    "rz.p": "My CV covers my experience and education. You can also browse my repositories on GitHub or find me on LinkedIn.",
+    "rz.b1": "Open my CV as a PDF",
+    "td.word": "Contact me",
+    "td.p": "If you'd like to talk about a project, a job opportunity or the NFL, send me an email.",
+    "td.b": "Send me an email", "td.replay": "Watch the replay", "td.copy": "Copy email",
+    "sk.d5": "AI agents",
+    "sk.v5": "Google ADK, RAG, MCP servers, n8n and the Claude API.",
+    "sk.d6": "Course",
+    "sk.v6": "Agentic AI, at ITAM.",
+    "fan.finh": "Finance",
+    "fan.fin": "I follow investing and like understanding how companies work.",
+    "fan.gym": "I have been strength training for 8 years and recently did a HYROX.",
+    "n.0": "Start", "n.1": "About", "n.2": "Experience", "n.4": "NFL + API", "n.5": "Arbitrage", "n.6": "Puente", "n.8": "Interests", "n.10": "Contact"
+  };
+  const ALT = {
+    es: { "me.alt": "Foto de Meyer Hemilson", "fan.alt": "Meyer con la playera de México afuera de un estadio" },
+    en: { "me.alt": "Photo of Meyer Hemilson", "fan.alt": "Meyer in a Mexico jersey outside a stadium" }
+  };
+  const UI = {
+    es: { ball: y => `Balón en la ${y}`, mid: "Medio campo", kick: "Kickoff", copied: "Copiado", copy: "Copiar correo",
+          xp: "¡Punto extra bueno! Gracias por escribir.", title: "Meyer Hemilson · WR #11",
+          subject: "Hola Meyer, vi tu página", body: "Hola Meyer,\n\nVi tu página y te escribo porque...\n\nSaludos,\n" },
+    en: { ball: y => `Ball on the ${y}`, mid: "Midfield", kick: "Kickoff", copied: "Copied", copy: "Copy email",
+          xp: "The extra point is good! Thanks for writing.", title: "Meyer Hemilson · WR #11",
+          subject: "Hi Meyer, I saw your page", body: "Hi Meyer,\n\nI saw your page and I'm writing because...\n\nBest,\n" }
+  };
+  const nodes = $$("[data-i18n]");
+  const ES = {};
+  nodes.forEach(n => { ES[n.dataset.i18n] = n.innerHTML; });
+  let lang = "es";
+
+  function setLang(next) {
+    lang = next === "en" ? "en" : "es";
+    document.documentElement.lang = lang;
+    document.title = UI[lang].title;
+    nodes.forEach(n => {
+      const k = n.dataset.i18n;
+      n.innerHTML = lang === "es" ? ES[k] : (EN[k] ?? ES[k]);
+    });
+    $$("[data-i18n-alt]").forEach(n => { n.alt = ALT[lang][n.dataset.i18nAlt]; });
+    $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    const href = "mailto:meyer.hemilson@gmail.com?subject=" + encodeURIComponent(UI[lang].subject) +
+                 "&body=" + encodeURIComponent(UI[lang].body);
+    $$("[data-mail]").forEach(a => { a.href = href; });
+    try { localStorage.setItem("lang", lang); } catch (e) { /* sin almacenamiento, no pasa nada */ }
+    current = -1; update();
+  }
+  $$("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+  /* ============ El campo ============ */
+  const zones = $$(".zone");
+  const links = $$(".drive a");
+  const YARDS = ["", "10", "20", "30", "40", "50", "40", "30", "20", "10", ""];
+  const field = $("#field"), runner = $("#runner"), firstTen = $("#firstTen");
+  const driveBall = $("#driveBall"), bugYard = $("#bugYard"), bugName = $("#bugName"), scoreEl = $("#score");
+  const LAST = zones.length - 1;
+  let anchors = [], current = -1, runTimer = 0, scored = false, score = 0;
+
+  function measure() {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    anchors = zones.map((z, i) => i === 0 ? 0 : Math.min(max, z.getBoundingClientRect().top + scrollY - innerHeight * 0.45));
+    anchors[LAST] = Math.min(anchors[LAST], max - 2);
+  }
+  function position() {
+    const y = scrollY;
+    let i = 0;
+    while (i < LAST && anchors[i + 1] <= y) i++;
+    if (i === LAST) return LAST;
+    const span = Math.max(1, anchors[i + 1] - anchors[i]);
+    return i + Math.min(1, Math.max(0, (y - anchors[i]) / span));
+  }
+  function sectionName(i) {
+    const t = links[i].querySelector(".t");
+    return t ? t.textContent : "";
+  }
+  const track = $(".track");
+  function placeRunner(i, pos) {
+    const w = runner.offsetWidth, h = runner.offsetHeight;
+    if (!desktop.matches) {           // celular: corre sobre la barra de abajo
+      const t = track.getBoundingClientRect();
+      runner.style.setProperty("--rx", (t.left + t.width * (pos + 0.5) / zones.length - w / 2) + "px");
+      return;
+    }
+    const f = field.getBoundingClientRect();
+    let fx = 0.5, ry = innerHeight * 0.56 - h / 2;
+    if (i === 0) {
+      const s = firstTen.getBoundingClientRect();
+      ry = Math.min(s.top + s.height / 2 - h / 2, innerHeight - 64 - h - 6);
+    } else {
+      fx = zones[i].dataset.side === "right" ? 0.19 : 0.81;
+    }
+    runner.style.setProperty("--rx", (f.left + f.width * fx - w / 2) + "px");
+    runner.style.setProperty("--ry", ry + "px");
+  }
+  function update() {
+    const pos = position();
+    const i = Math.floor(pos + 0.0001);
+    driveBall.style.left = ((pos + 0.5) / zones.length * 100) + "%";
+    driveBall.style.transform = `translateX(-50%) rotate(${(pos * 36) % 360}deg)`;
+    runner.classList.toggle("follow", i === 0 || !desktop.matches);
+    if (i === 0 || !desktop.matches) placeRunner(i, pos);
+    if (i !== current) {
+      const prev = current; current = i;
+      links.forEach((a, k) => a.setAttribute("aria-current", String(k === i)));
+      bugYard.textContent = i === 0 ? UI[lang].kick : i === LAST ? "Touchdown" : YARDS[i] === "50" ? UI[lang].mid : UI[lang].ball(YARDS[i]);
+      bugName.textContent = sectionName(i);
+      placeRunner(i, pos);
+      if (prev > 0 && desktop.matches && !reduce) {
+        const dir = zones[i].dataset.side === "right" ? -1 : 1;
+        runner.style.setProperty("--lean", (dir * 9) + "deg");
+        setTimeout(() => runner.style.setProperty("--lean", "0deg"), 420);
+      }
+      if (i === LAST && !scored) touchdown();
+    }
+  }
+  let ticking = false;
+  addEventListener("scroll", () => {
+    if (!reduce) {
+      runner.classList.add("running");
+      clearTimeout(runTimer);
+      runTimer = setTimeout(() => runner.classList.remove("running"), 170);
+    }
+    if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); }
+  }, { passive: true });
+  const relayout = () => { measure(); current = -1; update(); };
+  addEventListener("resize", relayout);
+  addEventListener("load", relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+
+  /* ============ Touchdown ============ */
+  const flyball = $("#flyball"), confetti = $("#confetti"), tdFlash = $("#tdFlash");
+  function setScore(n) {
+    score = n; scoreEl.textContent = n;
+    scoreEl.classList.remove("pop"); void scoreEl.offsetWidth; scoreEl.classList.add("pop");
+  }
+  function celebrate() {
+    runner.classList.add("caught");
+    document.body.classList.add("scored");
+    setScore(Math.max(score, 6));
+    if (reduce) return;
+    tdFlash.classList.remove("go"); void tdFlash.offsetWidth; tdFlash.classList.add("go");
+    const colors = ["#69BE28", "#ffffff", "#002244", "#A5ACAF", "#ffd447"];
+    confetti.innerHTML = "";
+    for (let k = 0; k < 70; k++) {
+      const c = document.createElement("i");
+      c.style.left = (Math.random() * 100) + "%";
+      c.style.background = colors[k % colors.length];
+      c.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+      c.style.animationDelay = (Math.random() * 0.5) + "s";
+      c.style.transform = `rotate(${Math.random() * 360}deg)`;
+      confetti.appendChild(c);
+    }
+    setTimeout(() => { confetti.innerHTML = ""; }, 4200);
+  }
+  function touchdown() {
+    scored = true;
+    if (reduce || !flyball.animate) { celebrate(); return; }
+    // esperar a que el receptor llegue a su lugar y entonces lanzar el pase
+    setTimeout(() => {
+      const r = runner.getBoundingClientRect();
+      const x1 = r.left + r.width * 0.72, y1 = r.top + r.height * 0.02;
+      const x0 = Math.max(20, x1 - innerWidth * 0.55), y0 = innerHeight * 0.5;
+      const xm = (x0 + x1) / 2, ym = Math.max(70, Math.min(y0, y1) - innerHeight * 0.3);
+      flyball.style.opacity = "1";
+      const a = flyball.animate([
+        { transform: `translate(${x0}px,${y0}px) rotate(-30deg) scale(.6)`, easing: "ease-out" },
+        { transform: `translate(${xm}px,${ym}px) rotate(200deg) scale(1.1)`, offset: 0.5, easing: "ease-in" },
+        { transform: `translate(${x1}px,${y1}px) rotate(420deg) scale(.8)` }
+      ], { duration: 850, fill: "forwards" });
+      a.onfinish = () => { flyball.style.opacity = "0"; a.cancel(); celebrate(); };
+    }, desktop.matches ? 650 : 200);
+  }
+  $("#replayBtn").addEventListener("click", () => {
+    runner.classList.remove("caught");
+    document.body.classList.remove("scored");
+    touchdown();
+  });
+  $("#mailBtn").addEventListener("click", () => {
+    if (score < 7) { setScore(7); $("#xp").textContent = UI[lang].xp; }
+  });
+  $("#copyBtn").addEventListener("click", async e => {
+    const btn = e.currentTarget;
+    try { await navigator.clipboard.writeText($("#mailAddr").textContent); btn.textContent = UI[lang].copied; }
+    catch (err) { const s = getSelection(), r = document.createRange(); r.selectNodeContents($("#mailAddr")); s.removeAllRanges(); s.addRange(r); }
+    setTimeout(() => { btn.textContent = UI[lang].copy; }, 1800);
+  });
+
+  /* ============ La afición ============ */
+  const fans = $("#fans");
+  const PELOS = { 5: "#111111", 14: "#ffd447", 23: "#ff5fa2", 30: "#3ad0e6", 41: "#ff8a3d", 50: "#ffffff" };
+  for (let k = 0; k < 54; k++) {
+    const f = document.createElement("span"); f.className = "fan";
+    if (PELOS[k]) { f.classList.add("anime"); f.style.setProperty("--pelo", PELOS[k]); }
+    fans.appendChild(f);
+  }
+  const grada = fans.parentElement;
+  $("#noiseBtn").addEventListener("click", () => {
+    const list = [...fans.children].sort((a, b) => a.offsetLeft - b.offsetLeft);
+    if (!reduce) {
+      grada.classList.remove("hype"); void grada.offsetWidth; grada.classList.add("hype");
+      for (let k = 0; k < 7; k++) setTimeout(() => {
+        const sp = document.createElement("i"); sp.className = "spark";
+        sp.style.left = (6 + Math.random() * 86) + "%"; sp.style.top = (22 + Math.random() * 50) + "%";
+        grada.appendChild(sp); setTimeout(() => sp.remove(), 850);
+      }, 150 + k * 170);
+    }
+    list.forEach((f, k) => setTimeout(() => {
+      f.classList.remove("up"); void f.offsetWidth; f.classList.add("up");
+    }, reduce ? 0 : k * 22));
+  });
+
+  /* ============ Arranque ============ */
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) { /* nada */ }
+  measure();
+  setLang(saved || "es");
+})();
+</script>
 </body>
 </html>
