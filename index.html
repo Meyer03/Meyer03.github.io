@@ -196,6 +196,7 @@ p{margin:0 0 .9rem}
 .jumbo dl{display:grid;grid-template-columns:1fr 1fr;margin:0}
 .jumbo dl > div{padding:.85rem .8rem .8rem;border-top:2px solid #13263d}
 .jumbo dl > div:nth-child(odd){border-right:2px solid #13263d}
+.jumbo dl > div:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
 .jumbo dt{font:500 .9rem/1.25 var(--body);color:#d5dde3;margin-top:.35rem}
 .jumbo dd{margin:0;font:900 clamp(2rem,5vw,2.9rem)/.9 var(--display);color:#ffd447;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(255,212,71,.45)}
 .jumbo dl{display:grid}
@@ -426,7 +427,6 @@ p{margin:0 0 .9rem}
           <dl>
             <div><dt data-i18n="jumbo.s1">semestre en el ITAM</dt><dd>5.º</dd></div>
             <div><dt data-i18n="jumbo.s2">años trabajando, desde 2021</dt><dd>5</dd></div>
-            <div><dt data-i18n="jumbo.s3">batallas ganadas en Clash Royale</dt><dd>16,849</dd></div>
             <div><dt data-i18n="jumbo.s4">mejor puesto mundial en Clash Royale</dt><dd>#429</dd></div>
           </dl>
         </div>
@@ -577,6 +577,15 @@ p{margin:0 0 .9rem}
       <div class="trio">
         <figure class="snap"><img src="img/aficion.jpg" alt="Meyer con la playera de México afuera de un estadio" width="600" height="600" data-i18n-alt="fan.alt"></figure>
         <div>
+          <h3>Clash Royale</h3>
+          <p data-i18n="fan.cr">Juego como <b>El Crck</b>. Llegué al puesto 429 del mundo y he ganado 16,849 batallas.</p>
+          <a class="textlink" href="https://royaleapi.com/player/JCRCVU9V" target="_blank" rel="noopener" data-i18n="fan.crl">Ver mi perfil en RoyaleAPI</a>
+        </div>
+        <div>
+          <h3>Piano</h3>
+          <p data-i18n="fan.piano">Toco el piano desde los 9 años.</p>
+        </div>
+        <div>
           <h3 data-i18n="fan.finh">Finanzas</h3>
           <p data-i18n="fan.fin">Me interesan las inversiones y entender cómo funcionan las empresas.</p>
         </div>
@@ -586,12 +595,7 @@ p{margin:0 0 .9rem}
         </div>
         <div>
           <h3 data-i18n="fan.nflh">Futbol americano</h3>
-          <p data-i18n="fan.nfl">Sigo a los Seattle Seahawks.</p>
-        </div>
-        <div>
-          <h3>Clash Royale</h3>
-          <p data-i18n="fan.cr">Juego como <b>El Crck</b>. Llegué al puesto 429 del mundo y he ganado 16,849 batallas.</p>
-          <a class="textlink" href="https://royaleapi.com/player/JCRCVU9V" target="_blank" rel="noopener" data-i18n="fan.crl">Ver mi perfil en RoyaleAPI</a>
+          <p data-i18n="fan.nfl">Sigo a los Seattle Seahawks y me gusta el análisis deportivo. Varios de mis proyectos salieron de ahí.</p>
         </div>
       </div>
     </article>
@@ -753,7 +757,8 @@ p{margin:0 0 .9rem}
     "fan.cr": "I play as <b>El Crck</b>. I reached No. 429 in the world and have won 16,849 battles.",
     "fan.crl": "See my profile on RoyaleAPI",
     "fan.nflh": "Football",
-    "fan.nfl": "I follow the Seattle Seahawks.",
+    "fan.nfl": "I follow the Seattle Seahawks and enjoy sports analytics. Several of my projects came out of it.",
+    "fan.piano": "I have played the piano since I was 9.",
     "rz.h": "CV and profiles",
     "rz.p": "My CV covers my experience and education. You can also browse my repositories on GitHub or find me on LinkedIn.",
     "rz.b1": "Open my CV as a PDF",
