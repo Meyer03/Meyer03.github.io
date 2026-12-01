@@ -274,6 +274,9 @@ p{margin:0 0 .9rem}
 .snap img{aspect-ratio:1;object-fit:cover}
 .textlink{font-weight:600;color:var(--navy);text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:.2em}
 .textlink:hover{background:var(--green)}
+.proof-thumb{margin:.8rem 0 0;max-width:300px}
+.proof-thumb img{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--green)}
+.proof-thumb figcaption{font-size:.85rem;color:#4a5a6b;margin-top:.45rem}
 
 /* banderas en las gradas (solo pantallas anchas) */
 .flag{display:none}
@@ -580,6 +583,7 @@ p{margin:0 0 .9rem}
           <h3>Clash Royale</h3>
           <p data-i18n="fan.cr">Juego como <b>El Crck</b>. Llegué al puesto 429 del mundo y he ganado 16,849 batallas.</p>
           <a class="textlink" href="https://royaleapi.com/player/JCRCVU9V" target="_blank" rel="noopener" data-i18n="fan.crl">Ver mi perfil en RoyaleAPI</a>
+          <figure class="proof-thumb"><img src="img/clash-rank.jpg" alt="Captura de Clash Royale: rating 2174, puesto 429" width="720" height="180" data-i18n-alt="fan.proofalt"><figcaption data-i18n="fan.proofcap">Captura del día que llegué al 429.</figcaption></figure>
         </div>
         <div>
           <h3>Piano</h3>
@@ -759,6 +763,7 @@ p{margin:0 0 .9rem}
     "fan.nflh": "Football",
     "fan.nfl": "I follow the Seattle Seahawks and enjoy sports analytics. Several of my projects came out of it.",
     "fan.piano": "I have played the piano since I was 9.",
+    "fan.proofcap": "Screenshot from the day I hit 429.",
     "rz.h": "CV and profiles",
     "rz.p": "My CV covers my experience and education. You can also browse my repositories on GitHub or find me on LinkedIn.",
     "rz.b1": "Open my CV as a PDF",
@@ -775,8 +780,8 @@ p{margin:0 0 .9rem}
     "n.0": "Start", "n.1": "About", "n.2": "Experience", "n.4": "NFL + API", "n.5": "Arbitrage", "n.6": "Puente", "n.8": "Interests", "n.10": "Contact"
   };
   const ALT = {
-    es: { "me.alt": "Foto de Meyer Hemilson", "fan.alt": "Meyer con la playera de México afuera de un estadio" },
-    en: { "me.alt": "Photo of Meyer Hemilson", "fan.alt": "Meyer in a Mexico jersey outside a stadium" }
+    es: { "fan.proofalt": "Captura de Clash Royale: rating 2174, puesto 429", "me.alt": "Foto de Meyer Hemilson", "fan.alt": "Meyer con la playera de México afuera de un estadio" },
+    en: { "fan.proofalt": "Clash Royale screenshot: rating 2174, rank 429", "me.alt": "Photo of Meyer Hemilson", "fan.alt": "Meyer in a Mexico jersey outside a stadium" }
   };
   const UI = {
     es: { ball: y => `Balón en la ${y}`, mid: "Medio campo", kick: "Kickoff", copied: "Copiado", copy: "Copiar correo",
